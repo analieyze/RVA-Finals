@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capy Planner</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+}
+
+.container{
+    position:relative;
+    width:100%;
+    height:100vh;
+    background:url("image-34.png") center center/cover no-repeat;
+}
+
+/* TITLE */
+.planner-title{
+    position:absolute;
+    top:18%;
+    left:50%;
+    transform:translateX(-50%);
+    background:#d9c6b5;
+    border:2px solid #b59286;
+    border-radius:10px;
+    padding:12px 60px;
+    color:#4b3425;
+    font-size:clamp(22px,3vw,32px);
+    font-weight:bold;
+    z-index:5;
+}
+
+/* TOOLS SECTION */
+.tools-section{
+    position:absolute;
+    top:26%;
+    width:100%;
+    z-index:5;
+}
+
+.tool-card{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    text-decoration:none;   /* ✅ removes underline */
+    color:#4b3425;
+
+    padding:15px;
+    border-radius:16px;
+
+    transition:0.2s ease;
+    cursor:pointer;
+}
+
+
+.tools-bg{
+    width:100%;
+    background:#f5efe3;
+    border-top:2px solid #723625;
+    border-bottom:2px solid #723625;
+    padding:18px 0;
+}
+
+.tools-grid{
+    max-width:700px;
+    margin:auto;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+/* TOOL CARDS */
+.tool-card{
+    width:110px;
+    height:110px;
+    background:#f5efe3;
+    border:2px solid #723625;
+    border-radius:20px;
+    box-shadow:0 5px 0 #b59286;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    color:#4b3425;
+    font-weight:bold;
+    cursor:pointer;
+
+    padding:8px;
+}
+
+.tool-card img{
+    width:60px;
+    height:60px;
+    object-fit:contain;
+    margin-bottom:4px;
+}
+
+.tool-card span{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    text-align:center;
+    line-height:1.1;
+    font-size:13px;
+}
+
+/* CAPY IMAGE */
+.capy{
+    position:absolute;
+    left:50%;
+    top:36%;
+    transform:translateX(-50%);
+    width:min(42vw,520px);
+    z-index:1;
+}
+
+.capy img{
+    width:100%;
+    display:block;
+}
+
+/* NAVBAR */
+.navbar{
+    position:absolute;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(90%,420px);
+    background:white;
+    border-radius:20px;
+    padding:15px;
+
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+
+    box-shadow:0 4px 15px rgba(0,0,0,.12);
+    z-index:10;
+}
+
+.nav-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+
+    font-size:12px;
+    font-weight:600;
+    color:#D87F46;
+}
+
+.nav-item.active{
+    color:#4B3425;
+}
+
+.nav-icon{
+    font-size:22px;
+}
+
+.navbar a{
+    text-decoration:none;   /* NO UNDERLINE */
+    color:#d87f46;
+}
+
+/* TABLET */
+@media(max-width:768px){
+
+    .planner-title{
+        top:15%;
+        padding:10px 35px;
+    }
+
+    .tools-section{
+        top:22%;
+    }
+
+    .tool-card{
+        width:90px;
+        height:90px;
+    }
+
+    .tool-card img{
+        width:48px;
+        height:48px;
+    }
+
+    .tool-card span{
+        font-size:11px;
+    }
+
+    .capy{
+        width:75vw;
+        top:42%;
+    }
+
+    .navbar{
+        width:95%;
+    }
+}
+
+/* MOBILE */
+@media(max-width:500px){
+
+    .tools-grid{
+        gap:10px;
+    }
+
+    .tool-card{
+        width:75px;
+        height:75px;
+    }
+
+    .tool-card img{
+        width:38px;
+        height:38px;
+    }
+
+    .tool-card span{
+        font-size:10px;
+    }
+
+    .planner-title{
+        font-size:20px;
+        padding:8px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TITLE -->
+    <div class="planner-title">
+        Planner Tools
+    </div>
+
+    <!-- TOOLS -->
+   <div class="tools-section">
+    <div class="tools-bg">
+
+        <div class="tools-grid">
+
+            <a href="task.html" class="tool-card">
+                <img src="image-11.png" alt="">
+                <span>Task Lists</span>
+            </a>
+
+            <a href="moodtracker.html" class="tool-card">
+                <img src="image-12.png" alt="">
+                <span>Mood Tracker</span>
+            </a>
+
+            <a href="reminder.html" class="tool-card">
+                <img src="image-14.png" alt="">
+                <span>Daily Reminder</span>
+            </a>
+
+            <a href="diary.html" class="tool-card">
+                <img src="image-15.png" alt="">
+                <span>My Pocket Diary</span>
+            </a>
+
+        </div>
+
+    </div>
+</div>
+        </div>
+    </div>
+
+    <!-- CAPYBARA -->
+    <div class="capy">
+        <img src="image-16.png" alt="Capybara">
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="navbar">
+
+    <a href="home.html" class="nav-item active">
+        <div class="nav-icon">🏠</div>
+        <span>Home</span>
+    </a>
+
+    <a href="streak.html" class="nav-item">
+        <div class="nav-icon">🔥</div>
+        <span>Streak</span>
+    </a>
+
+    <a href="timer.html" class="nav-item">
+        <div class="nav-icon">⏰</div>
+        <span>Timer</span>
+    </a>
+
+    <a href="profile.html" class="nav-item">
+        <div class="nav-icon">👤</div>
+        <span>Profile</span>
+    </a>
+
+    
+
+</div>
+
+</div>
+
+</body>
+</html>

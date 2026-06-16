@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capy Planner - Task Lists</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+.container{
+    min-height:100vh;
+    background:url("image-26.png") center center/cover no-repeat;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding-bottom:120px;
+}
+
+/* HEADER */
+.top-bar{
+    width:100%;
+    height:110px;
+    background:#d9c6b5;
+    border-bottom-left-radius:30px;
+    border-bottom-right-radius:30px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.avatar{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #723625;
+    background:white;
+    display:block;
+}
+
+/* PAGE TITLE */
+.page-title{
+    margin-top:18px;
+    background:#d9c6b5;
+    border:2px solid #b59286;
+    border-radius:8px;
+    padding:10px 45px;
+    color:#4b3425;
+    font-size:28px;
+    font-weight:bold;
+}
+
+/* TODO CARD */
+.todo-card{
+    width:min(92%,850px);
+    margin-top:20px;
+
+    background:#f5efe3;
+    border:2px solid #723625;
+    border-radius:15px;
+
+    box-shadow:0 8px 0 #b59286;
+
+    padding:12px;
+
+    display:flex;
+    flex-direction:column;
+}
+
+/* HEADER */
+.todo-header{
+    background:#d9c6b5;
+    border:2px solid #b59286;
+    border-radius:8px;
+    padding:10px 15px;
+    color:#4b3425;
+    font-weight:bold;
+    font-size:22px;
+}
+
+/* ADD TASK */
+.add-task{
+    margin-top:12px;
+    display:flex;
+    gap:10px;
+}
+
+.add-task input{
+    flex:1;
+    padding:12px;
+    border:2px solid #b59286;
+    border-radius:8px;
+    background:#f5efe3;
+    outline:none;
+    font-size:15px;
+}
+
+.add-task button{
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    background:#d9a380;
+    color:#4b3425;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.add-task button:hover{
+    transform:translateY(-2px);
+}
+
+/* TASK LIST */
+.task-list{
+    list-style:none;
+    margin-top:12px;
+
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+/* TASK ITEM */
+.task-list li{
+    background:#f5efe3;
+    border:2px solid #b59286;
+    border-radius:8px;
+    padding:12px;
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    transition:.25s;
+    animation:slideIn .35s ease;
+}
+
+.task-list li:hover{
+    transform:translateY(-2px);
+    box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+
+.task-text{
+    flex:1;
+    color:#6d5b4d;
+    word-break:break-word;
+}
+
+/* ACTIONS */
+.actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-shrink:0;
+}
+
+.delete,
+.done{
+    width:30px;
+    height:30px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+    font-weight:bold;
+    font-size:16px;
+}
+
+.delete{
+    background:#ffe7e7;
+    color:#b83838;
+}
+
+.done{
+    background:#e6fff0;
+    color:#1d8b57;
+}
+
+/* NAVBAR */
+.navbar{
+    position:absolute;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(90%,420px);
+    background:white;
+    border-radius:20px;
+    padding:15px;
+
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+
+    box-shadow:0 4px 15px rgba(0,0,0,.12);
+    z-index:10;
+}
+
+.nav-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+
+    font-size:12px;
+    font-weight:600;
+    color:#D87F46;
+}
+
+.nav-item.active{
+    color:#4B3425;
+}
+
+.nav-icon{
+    font-size:22px;
+}
+
+.navbar a{
+    text-decoration:none;   /* NO UNDERLINE */
+    color:#d87f46;
+}
+
+
+/* ANIMATIONS */
+@keyframes slideIn{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    .page-title{
+        font-size:22px;
+        padding:8px 30px;
+    }
+
+    .todo-header{
+        font-size:18px;
+    }
+
+    .add-task{
+        flex-direction:column;
+    }
+
+    .add-task button{
+        width:100%;
+    }
+
+    .task-list li{
+        font-size:14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="top-bar">
+        <img src="image-8.png" class="avatar" alt="Capybara">
+    </div>
+
+    <!-- TITLE -->
+    <div class="page-title">
+        Task Lists
+    </div>
+
+    <!-- TODO CARD -->
+    <div class="todo-card">
+
+        <div class="todo-header">
+            To Do:
+        </div>
+
+        <div class="add-task">
+            <input type="text" placeholder="Type a cozy assignment here...">
+            <button>Add Task</button>
+        </div>
+
+        <ul class="task-list">
+
+            <li>
+                <span class="task-text">Go to the gym</span>
+                <div class="actions">
+                    <span class="delete">×</span>
+                    <span class="done">✓</span>
+                </div>
+            </li>
+
+            <li>
+                <span class="task-text">Read a book</span>
+                <div class="actions">
+                    <span class="delete">×</span>
+                    <span class="done">✓</span>
+                </div>
+            </li>
+
+            <li>
+                <span class="task-text">Cook some dish for a friend</span>
+                <div class="actions">
+                    <span class="delete">×</span>
+                    <span class="done">✓</span>
+                </div>
+            </li>
+
+            <li>
+                <span class="task-text">Watch Twinkling Watermelon</span>
+                <div class="actions">
+                    <span class="delete">×</span>
+                    <span class="done">✓</span>
+                </div>
+            </li>
+
+        </ul>
+
+    </div>
+
+     <!-- NAVIGATION -->
+    <div class="navbar">
+
+    <a href="home.html" class="nav-item active">
+        <div class="nav-icon">🏠</div>
+        <span>Home</span>
+    </a>
+
+    <a href="streak.html" class="nav-item">
+        <div class="nav-icon">🔥</div>
+        <span>Streak</span>
+    </a>
+
+    <a href="timer.html" class="nav-item">
+        <div class="nav-icon">⏰</div>
+        <span>Timer</span>
+    </a>
+
+    <a href="profile.html" class="nav-item">
+        <div class="nav-icon">👤</div>
+        <span>Profile</span>
+    </a>
+
+
+</div>
+
+</body>
+</html>

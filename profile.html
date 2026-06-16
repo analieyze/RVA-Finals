@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile UI</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    min-height:100vh;
+}
+
+/* BACKGROUND (NOW IMAGE-26) */
+.bg{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+}
+
+/* CENTER WRAPPER */
+.container{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    gap:14px;
+    text-align:center;
+}
+
+/* PROFILE CARD */
+.profile{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+}
+
+.profile img{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.name{
+    font-size:22px;
+    font-weight:700;
+    color:#4b3425;
+}
+
+.email{
+    font-size:14px;
+    font-weight:600;
+    color:#4b3425;
+    opacity:0.8;
+}
+
+button{
+    width:125px;
+    height:38px;
+    border-radius:15px;
+    border:2px solid #723828;
+    background:#d9a380;
+    font-weight:700;
+    color:#4b3425;
+    cursor:pointer;
+}
+
+/* NAVBAR */
+.navbar{
+    position:absolute;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(90%,420px);
+    background:white;
+    border-radius:20px;
+    padding:15px;
+
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+
+    box-shadow:0 4px 15px rgba(0,0,0,.12);
+    z-index:10;
+}
+
+.nav-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+
+    font-size:12px;
+    font-weight:600;
+    color:#D87F46;
+}
+
+.nav-item.active{
+    color:#4B3425;
+}
+
+.nav-icon{
+    font-size:22px;
+}
+
+.navbar a{
+    text-decoration:none;   /* NO UNDERLINE */
+    color:#d87f46;
+}
+
+/* ACTIVE = ME */
+.active{
+    color:#4b3425;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+    .name{ font-size:18px; }
+    .email{ font-size:12px; }
+    button{ width:110px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND (UPDATED) -->
+<img src="image-26.png" class="bg">
+
+<!-- CENTER CONTENT -->
+<div class="container">
+
+    <div class="profile">
+        <img src="ellipse-3.png" alt="avatar">
+
+        <div class="name">Analie Pedrano</div>
+        <div class="email">pedranoanalie@gmail.com</div>
+
+        <button>Log Out</button>
+    </div>
+
+</div>
+
+<!-- FOOTER NAV -->
+    <div class="navbar">
+
+    <a href="home.html" class="nav-item">
+        <div class="nav-icon">🏠</div>
+        <span>Home</span>
+    </a>
+
+    <a href="streak.html" class="nav-item ">
+        <div class="nav-icon">🔥</div>
+        <span>Streak</span>
+    </a>
+
+    <a href="timer.html" class="nav-item">
+        <div class="nav-icon">⏰</div>
+        <span>Timer</span>
+    </a>
+
+    <a href="profile.html" class="nav-item active">
+        <div class="nav-icon">👤</div>
+        <span>Profile</span>
+    </a>
+
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Streak Page</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+/* FULL BACKGROUND */
+.container{
+    width:100vw;
+    height:100vh;
+    position:relative;
+    overflow:hidden;
+
+    background:url("image-26.png") center/cover no-repeat;
+}
+
+.navbar a{
+    text-decoration:none;   /* NO UNDERLINE */
+    color:#d87f46;
+}
+
+/* CENTER CONTENT */
+.content{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+/* BEAR */
+.content img{
+    width:520px;
+    height:auto;
+    position:relative;
+    z-index:1;
+}
+
+/* NUMBER — NOW INSIDE BEAR STOMACH AREA */
+.streak{
+    font-size:180px;
+    font-weight:bold;
+    color:#4b3425;
+
+    position:relative;
+
+    /* 👇 KEY CHANGE: move INTO stomach area */
+    margin-top:-170px;
+
+    z-index:5; /* ALWAYS ABOVE BEAR */
+}
+
+/* SUBTEXT */
+.sub{
+    font-size:28px;
+    font-weight:bold;
+    color:#c7733d;
+
+    margin-top:-10px;
+    z-index:5;
+    position:relative;
+}
+
+/* NAVBAR */
+.navbar{
+    position:absolute;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(90%,420px);
+    background:white;
+    border-radius:20px;
+    padding:15px;
+
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+
+    box-shadow:0 4px 15px rgba(0,0,0,.12);
+    z-index:10;
+}
+
+.nav-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+
+    font-size:12px;
+    font-weight:600;
+    color:#D87F46;
+}
+
+.nav-item.active{
+    color:#4B3425;
+}
+
+.nav-icon{
+    font-size:22px;
+}
+
+
+/* ACTIVE = STREAK NOW BLACK */
+.active{
+    color:#4b3425 !important;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .content img{
+        width:380px;
+    }
+
+    .streak{
+        font-size:120px;
+        margin-top:-120px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- CENTER -->
+    <div class="content">
+
+        <img src="image-9.png" alt="capybara">
+
+        <div class="streak">24</div>
+        <div class="sub">day streak!</div>
+
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="navbar">
+
+    <a href="home.html" class="nav-item">
+        <div class="nav-icon">🏠</div>
+        <span>Home</span>
+    </a>
+
+    <a href="streak.html" class="nav-item active">
+        <div class="nav-icon">🔥</div>
+        <span>Streak</span>
+    </a>
+
+    <a href="timer.html" class="nav-item">
+        <div class="nav-icon">⏰</div>
+        <span>Timer</span>
+    </a>
+
+    <a href="profile.html" class="nav-item">
+        <div class="nav-icon">👤</div>
+        <span>Profile</span>
+    </a>
+
+    
+
+</div>
+
+</div>
+
+</body>
+</html>

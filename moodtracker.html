@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capy Planner - Mood Tracker</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+.container{
+    min-height:100vh;
+    background:url("image-26.png") center center/cover no-repeat;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding-bottom:120px;
+}
+
+/* HEADER */
+.top-bar{
+    width:100%;
+    height:110px;
+    background:#d9c6b5;
+    border-bottom-left-radius:30px;
+    border-bottom-right-radius:30px;
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    padding-bottom:5px;
+}
+
+.avatar{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #723625;
+    background:white;
+}
+
+/* TITLE */
+.page-title{
+    margin-top:18px;
+    background:#d9c6b5;
+    border:2px solid #b59286;
+    border-radius:8px;
+    padding:10px 45px;
+    color:#4b3425;
+    font-size:28px;
+    font-weight:bold;
+}
+
+/* CARD */
+.mood-card-container{
+    width:min(92%,850px);
+
+    margin-top:20px;
+
+    background:#f5efe3;
+    border:2px solid #723625;
+    border-radius:15px;
+
+    box-shadow:0 8px 0 #b59286;
+
+    padding:20px;
+}
+
+.subtitle{
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    color:#4b3425;
+    margin-bottom:20px;
+}
+
+/* MOODS */
+.mood-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(100px,1fr));
+    gap:15px;
+}
+
+.mood-card{
+    background:#fffaf5;
+    border:2px solid #b59286;
+    border-radius:15px;
+    padding:12px;
+    text-align:center;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.mood-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.mood-img{
+    width:65px;
+    height:65px;
+    object-fit:contain;
+}
+
+.mood-name{
+    margin-top:8px;
+    color:#4b3425;
+    font-weight:bold;
+}
+
+/* BUTTON */
+.enter-btn{
+    margin:20px auto;
+    display:block;
+
+    padding:12px 25px;
+
+    border:none;
+    border-radius:10px;
+
+    background:#d9a380;
+    color:#4b3425;
+
+    font-weight:bold;
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.enter-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* LOGS */
+.logs-title{
+    color:#4b3425;
+    font-size:22px;
+    font-weight:bold;
+    margin-top:15px;
+    margin-bottom:12px;
+}
+
+.logs{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.log-item{
+    background:#fffaf5;
+    border:2px solid #b59286;
+    border-radius:10px;
+    padding:12px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.log-left{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.log-img{
+    width:35px;
+    height:35px;
+    object-fit:contain;
+}
+
+.log-name{
+    font-weight:bold;
+    color:#4b3425;
+}
+
+.log-time{
+    font-size:14px;
+    color:#777;
+}
+
+/* NAVBAR */
+.navbar{
+    position:absolute;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(90%,420px);
+    background:white;
+    border-radius:20px;
+    padding:15px;
+
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+
+    box-shadow:0 4px 15px rgba(0,0,0,.12);
+    z-index:10;
+}
+
+.nav-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+
+    font-size:12px;
+    font-weight:600;
+    color:#D87F46;
+}
+
+.nav-item.active{
+    color:#4B3425;
+}
+
+.nav-icon{
+    font-size:22px;
+}
+
+.navbar a{
+    text-decoration:none;   /* NO UNDERLINE */
+    color:#d87f46;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    .page-title{
+        font-size:22px;
+        padding:8px 30px;
+    }
+
+    .subtitle{
+        font-size:18px;
+    }
+
+    .mood-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .log-item{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:8px;
+    }
+}
+
+@media(max-width:500px){
+
+    .mood-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+        <img src="image-8.png" class="avatar" alt="Capybara">
+    </div>
+
+    <div class="page-title">
+        Mood Tracker
+    </div>
+
+    <div class="mood-card-container">
+
+        <div class="subtitle">
+            How are you feeling today?
+        </div>
+
+        <div class="mood-grid">
+
+            <div class="mood-card">
+                <img src="mood1.png" class="mood-img">
+                <div class="mood-name">Tired</div>
+            </div>
+
+            <div class="mood-card">
+                <img src="mood2.png" class="mood-img">
+                <div class="mood-name">Sad</div>
+            </div>
+
+            <div class="mood-card">
+                <img src="mood3.png" class="mood-img">
+                <div class="mood-name">Anxious</div>
+            </div>
+
+            <div class="mood-card">
+                <img src="mood4.png" class="mood-img">
+                <div class="mood-name">Happy</div>
+            </div>
+
+            <div class="mood-card">
+                <img src="mood5.png" class="mood-img">
+                <div class="mood-name">Excited</div>
+            </div>
+
+            <div class="mood-card">
+                <img src="mood6.png" class="mood-img">
+                <div class="mood-name">Good</div>
+            </div>
+
+        </div>
+
+        <button class="enter-btn">
+            Enter Mood
+        </button>
+
+        <div class="logs-title">
+            Recent Logs:
+        </div>
+
+        <div class="logs">
+
+            <div class="log-item">
+                <div class="log-left">
+                    <img src="mood1.png" class="log-img">
+                    <div class="log-name">Tired</div>
+                </div>
+                <div class="log-time">06/09/2026 7:39 PM</div>
+            </div>
+
+            <div class="log-item">
+                <div class="log-left">
+                    <img src="mood4.png" class="log-img">
+                    <div class="log-name">Happy</div>
+                </div>
+                <div class="log-time">06/09/2026 7:39 PM</div>
+            </div>
+
+            <div class="log-item">
+                <div class="log-left">
+                    <img src="mood6.png" class="log-img">
+                    <div class="log-name">Good</div>
+                </div>
+                <div class="log-time">06/09/2026 7:39 PM</div>
+            </div>
+
+        </div>
+
+    </div>
+
+     <!-- NAVIGATION -->
+    <div class="navbar">
+
+    <a href="home.html" class="nav-item active">
+        <div class="nav-icon">🏠</div>
+        <span>Home</span>
+    </a>
+
+    <a href="streak.html" class="nav-item">
+        <div class="nav-icon">🔥</div>
+        <span>Streak</span>
+    </a>
+
+    <a href="timer.html" class="nav-item">
+        <div class="nav-icon">⏰</div>
+        <span>Timer</span>
+    </a>
+
+    <a href="profile.html" class="nav-item">
+        <div class="nav-icon">👤</div>
+        <span>Profile</span>
+    </a>
+
+
+</div>
+
+</body>
+</html>

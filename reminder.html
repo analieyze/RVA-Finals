@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capy Planner - Daily Reminder</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+.container{
+    min-height:100vh;
+    background:url("image-26.png") center center/cover no-repeat;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding-bottom:120px;
+}
+
+/* HEADER */
+
+.top-bar{
+    width:100%;
+    height:170px;
+    background:#d9c6b5;
+
+    border-bottom-left-radius:35px;
+    border-bottom-right-radius:35px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.avatar{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #723625;
+    background:white;
+}
+
+/* TITLE */
+
+.page-title{
+    margin-top:18px;
+
+    background:#d9c6b5;
+    border:2px solid #b59286;
+
+    border-radius:8px;
+
+    padding:10px 45px;
+
+    color:#4b3425;
+    font-size:28px;
+    font-weight:bold;
+}
+
+/* CARD */
+
+.reminder-card{
+    width:min(92%,900px);
+
+    margin-top:25px;
+
+    background:#f5efe3;
+
+    border:2px solid #8d5f48;
+    border-radius:18px;
+
+    box-shadow:0 12px 0 #c6a89a;
+
+    padding:22px;
+}
+
+.quote-box{
+    border:2px solid #c6a89a;
+    border-radius:10px;
+
+    min-height:260px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:40px 25px;
+}
+
+.quote{
+    color:#7a6657;
+    font-size:clamp(2rem,3vw,3.3rem);
+    font-weight:bold;
+    line-height:1.2;
+    max-width:700px;
+}
+
+.author{
+    margin-top:15px;
+    color:#7a6657;
+    font-size:clamp(1rem,1.5vw,1.5rem);
+}
+
+.next-btn{
+    display:block;
+
+    width:240px;
+
+    margin:18px auto 0;
+
+    padding:10px;
+
+    background:#d9a380;
+
+    border:2px solid #723625;
+    border-radius:12px;
+
+    color:#4b3425;
+    font-weight:bold;
+    font-size:18px;
+
+    cursor:pointer;
+}
+
+/* NAVBAR */
+.navbar{
+    position:absolute;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(90%,420px);
+    background:white;
+    border-radius:20px;
+    padding:15px;
+
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+
+    box-shadow:0 4px 15px rgba(0,0,0,.12);
+    z-index:10;
+}
+
+.nav-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+
+    font-size:12px;
+    font-weight:600;
+    color:#D87F46;
+}
+
+.nav-item.active{
+    color:#4B3425;
+}
+
+.nav-icon{
+    font-size:22px;
+}
+
+.navbar a{
+    text-decoration:none;   /* NO UNDERLINE */
+    color:#d87f46;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .top-bar{
+        height:140px;
+    }
+
+    .avatar{
+        width:70px;
+        height:70px;
+    }
+
+    .page-title{
+        font-size:22px;
+        padding:8px 30px;
+    }
+
+    .quote-box{
+        min-height:200px;
+        padding:25px 20px;
+    }
+
+    .next-btn{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+        <img src="image-8.png" class="avatar" alt="Capybara">
+    </div>
+
+    <div class="page-title">
+        Daily Reminder
+    </div>
+
+    <div class="reminder-card">
+
+        <div class="quote-box">
+
+            <div class="quote">
+                Do what you can, with what you have, where you are
+            </div>
+
+            <div class="author">
+                — Theodore Roosevelt
+            </div>
+
+        </div>
+
+        <button class="next-btn">
+            Next Reminder
+        </button>
+
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="navbar">
+
+    <a href="home.html" class="nav-item active">
+        <div class="nav-icon">🏠</div>
+        <span>Home</span>
+    </a>
+
+    <a href="streak.html" class="nav-item">
+        <div class="nav-icon">🔥</div>
+        <span>Streak</span>
+    </a>
+
+    <a href="timer.html" class="nav-item">
+        <div class="nav-icon">⏰</div>
+        <span>Timer</span>
+    </a>
+
+    <a href="profile.html" class="nav-item">
+        <div class="nav-icon">👤</div>
+        <span>Profile</span>
+    </a>
+
+
+</div>
+
+</body>
+</html>
